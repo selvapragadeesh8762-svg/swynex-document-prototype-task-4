@@ -1,0 +1,2 @@
+sample_id,timestamp,sensor,value,threshold,status
+SYNTHETIC-INVALID-001,2026-01-02T08:00:00Z,voltage,-5,50,open

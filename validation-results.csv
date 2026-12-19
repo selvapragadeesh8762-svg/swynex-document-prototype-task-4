@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (24 supplied records),All 24 records processed; alert when value > threshold.,24 records processed; 13 alerts and 11 normal results.,PASS,"sensor-monitor-output.csv; SAMPLE-0003 is alert (71 > 56), SAMPLE-0001 is normal (42 <= 60)."
+T02,Missing/empty input (header only),No crash; report zero records and no sensor results.,0 records found; processing returns an empty output with the documented columns.,PASS,empty-input-test.csv; test log in validation-results.txt.
+T03,Constraint violation (negative sensor value),Reject the record because value must be >= 0; do not create a normal/alert result.,Record rejected: value -5 is below the allowed minimum 0.,PASS,constraint-violation-test.csv; test log in validation-results.txt.

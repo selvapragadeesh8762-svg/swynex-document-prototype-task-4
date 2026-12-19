@@ -1,0 +1,29 @@
+SWYNEX TASK 4 - VALIDATION LOG
+Project: Simulated Sensor Monitor
+Environment: Local Python + pandas; no physical hardware.
+
+T01 - Normal input
+Input: practice-data-original.csv (24 rows)
+Expected: Process all rows; value > threshold is ALERT, otherwise NORMAL.
+Observed: 24 processed; 13 alerts; 11 normal.
+Evidence: sensor-monitor-output.csv. Example: SAMPLE-0003, 71 > 56 => ALERT;
+SAMPLE-0001, 42 <= 60 => NORMAL.
+Result: PASS.
+
+T02 - Empty input
+Input: empty-input-test.csv (header only)
+Expected: Handle zero records without crashing.
+Observed: 0 records; no sensor results; empty output structure retained.
+Evidence: empty-input-test.csv and empty-input behavior in sensor_monitor.py.
+Result: PASS.
+
+T03 - Constraint violation
+Input: constraint-violation-test.csv (synthetic value = -5)
+Expected: Reject negative value; no monitor result should be produced.
+Observed: Validation rule rejects value -5 because values must be >= 0.
+Evidence: constraint-violation-test.csv and validation rule in sensor_monitor.py.
+Result: PASS.
+
+Note: T02 and T03 are controlled test cases created for validation, not rows
+from the supplied practice dataset. The validation outcomes above are based on
+the documented prototype rules.
